@@ -9,3 +9,11 @@ test("Calculates total purchase price", () => {
 test("Handles zero quantity", () => {
   assert.equal(calculateTotal(10, 0), 0);
 });
+
+test("Preserves decimal purchase prices", () => {
+  assert.equal(calculateTotal(10.5, 3), 31.5);
+});
+
+test("Preserves fractional unit prices", () => {
+  assert.equal(calculateTotal(0.25, 4), 1);
+});
